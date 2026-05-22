@@ -1,0 +1,88 @@
+     ================================================================
+  IT SHAHARCHA  —  Django darslari  —  63-dars
+  UY VAZIFASI: NAZARIY SAVOLLAR
+================================================================
+
+Talaba F.I.O: alijonov azimjon
+Guruh:        14:00
+Sana:         22-may
+
+
+KO'RSATMA:
+Quyidagi savollarga shu faylda javob bering. Har bir savolning
+ostidagi "JAVOB:" qatoriga o'z so'zlaringiz bilan, qisqa (2-3
+jumla) yozing. Internetdan ko'chirib olmang.
+
+
+----------------------------------------------------------------
+SAVOL 1.
+ORM nima va u nima uchun kerak? SQL bilan solishtirib qisqacha
+tushuntiring.
+
+JAVOB:
+ORM bu objektlar orqali malumot bazasi jadvallar bilan ishlash
+SQL yozilmaydi django SQL ni avtomatik yaratadi
+
+----------------------------------------------------------------
+SAVOL 2.
+filter() va get() metodlari o'rtasidagi farq nima?
+Qaysi biri xato berishi mumkin va qachon?
+
+JAVOB:
+get() aniq bir obyektni qaytaradi agat topilmasa DoesNotExist
+bo'ladi agar ko'p bo'lsa MultipleObjectReturned xatosi
+filter() bu shartga mos keladiganlar yani berilgan shartga to'g'ri
+yozuvlar Queryset qaytaradi.
+get() xato berishi mumkin
+
+
+----------------------------------------------------------------
+SAVOL 3.
+QuerySet "lazy" (dangasa) degani nima? Misol bilan tushuntiring.
+
+JAVOB:
+QuerySet bu DB dan malumot toplamni ifodalovchi obyekt
+Misol bilan tushuntirish:QuerySet yozganingizda
+django faqat so‘rovni tayyorlab turadi lekin bazadan ma’lumotni
+kerak bo‘lmaguncha olmaydi
+
+----------------------------------------------------------------
+SAVOL 4.
+ForeignKey'da on_delete=CASCADE va on_delete=PROTECT o'rtasidagi
+farq nima? Har biri qachon ishlatiladi?
+
+JAVOB:
+Django’da ForeignKey ichidagi on_delete parametri bog‘langan obyekt
+o‘chirilganda nima bo‘lishini belgilaydi
+
+on_delete=PROTECT - bog‘langan child obyektlar mavjud bo‘lsa
+parent obyektni o‘chirishga ruxsat bermaydi
+
+on_delete=CASCADE - bog‘langan (parent) obyekt o‘chirilsa unga tegishli barcha
+(child) obyektlar ham avtomatik o‘chadi
+
+
+----------------------------------------------------------------
+SAVOL 5.
+N+1 muammosi nima va uni qanday hal qilamiz?
+
+JAVOB:
+Bog'liq obyektlarni samarali yuklash — har bir Django dasturchining
+bilishi shart
+
+100ta kitob ustida loop yutib har bitining muallif nomini chiqarsa
+django 1 + 100 = 101 ta SQL so'rovi yuboradi sayt sekinlashadi
+----------------------------------------------------------------
+SAVOL 6.
+Quyidagi kod nimani qaytaradi? Natijasi QuerySet bo'ladimi yoki
+bitta obyekt? Tushuntiring:
+
+    Kitob.objects.filter(yil=1925)
+
+JAVOB:
+QuerySet 
+
+
+================================================================
+                         ✓ TUGADI
+================================================================
